@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>Som Profissional | Igreja</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f33;--panel2:#142740;--line:#263e59;--text:#f4f8ff;--muted:#9fb2ca;--cyan:#42d9e8;--cyan2:#0d8295;--green:#54e0a0;--gold:#ffd27a;--red:#ff7585;--shadow:0 16px 40px #0005}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#183653 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+header{padding:22px 17px 18px;background:#091625d9;border-bottom:1px solid #29415d;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #42d9e822;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 22px #42d9e80a,0 0 0 46px #42d9e807}
+.head-inner,main{width:min(960px,100%);margin:auto}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#42d9e8,#087b91);color:#04131d;font-size:24px;box-shadow:0 7px 22px #1bc3d333}
+h1{font-size:19px;letter-spacing:.3px;margin:0;font-weight:850}
+header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.live-pill{margin-left:auto;border:1px solid #31516c;background:#12283c;color:#a9c2d9;padding:6px 10px;border-radius:99px;font-size:10px;white-space:nowrap}
+.live-pill:before{content:"";display:inline-block;width:7px;height:7px;background:#72869a;border-radius:50%;margin-right:6px}
+.live-pill.on{color:var(--green);border-color:#28694f}.live-pill.on:before{background:var(--green);box-shadow:0 0 10px var(--green)}
+main{padding:15px;display:grid;gap:13px}
+.card{background:linear-gradient(150deg,#142740,#0e1c2e 75%);border:1px solid var(--line);border-radius:19px;padding:16px;min-width:0;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.step{width:28px;height:28px;border-radius:9px;background:#153e50;color:var(--cyan);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+h2{font-size:15px;margin:0;font-weight:800;letter-spacing:.1px}
+.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #38536f;background:#1b3450;color:var(--text);border-radius:12px;padding:12px 14px;min-height:46px;font-weight:700;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(110deg,#0b8497,#13a7ae);border-color:#18aab5;color:#03161d;box-shadow:0 8px 20px #0b9eaa33}
+.actions button{flex:1}
+#status{margin-top:10px;padding:11px 12px;border-radius:11px;background:#0a1727;border:1px solid #263e59;font-size:12px;color:#b8c8da;line-height:1.5}
+canvas{display:block;width:100%;height:205px;background:linear-gradient(180deg,#081524,#091a2b);border:1px solid #29435d;border-radius:13px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.stat{background:#0b1a2b;border:1px solid #223a54;border-radius:12px;padding:10px}
+.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.stat strong{font-size:19px;color:var(--cyan);display:block;margin-top:2px}
+.level{height:6px;background:#253b53;border-radius:8px;overflow:hidden;margin-top:8px}.level span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .12s}
+.result{padding:14px;background:linear-gradient(120deg,#0b3443,#10283b);border:1px solid #1a6475;border-radius:15px;margin-top:11px}
+.result .eyebrow{font-size:10px;color:#9bc9d4;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.result .big{font-size:30px;font-weight:900;color:var(--cyan);line-height:1.2;margin:5px 0}
+.result p{font-size:12px;color:#c1d5e2;margin:5px 0 0;line-height:1.5}
+.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profiles button{min-height:48px;font-size:12px;padding:9px}
+.profiles button.active{background:#0b4859;border-color:var(--cyan);color:#eaffff;box-shadow:inset 0 0 0 1px #42d9e833}
+.list{display:grid;gap:8px}
+.item{padding:11px 12px;background:#0b1a2a;border:1px solid #213950;border-radius:11px;font-size:12px;color:#c9d7e6;line-height:1.5}
+.item:before{content:"•";color:var(--cyan);font-weight:900;margin-right:7px}
+.bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.band{min-width:0;text-align:center;background:#0a1929;border:1px solid #29425d;border-radius:12px;padding:10px 8px}
+.band label{display:block;font-size:12px;color:#d8e7f7;font-weight:800}
+.band input{display:block;width:100%;height:30px;margin:8px 0;accent-color:var(--cyan)}
+.band output{font-size:13px;color:var(--cyan);font-weight:800}
+.band .scale{font-size:9px;color:#7189a2}
+.band-actions{margin-top:12px}
+.note{padding:12px;border-left:3px solid var(--gold);background:#2b251a;border-radius:9px;color:#f4e4bd;font-size:12px;line-height:1.55}
+.footer{text-align:center;color:#71869d;font-size:10px;padding:3px 0 20px}
+@media(min-width:720px){main{grid-template-columns:1.15fr .85fr}.wide{grid-column:1/-1}.bands{grid-template-columns:repeat(5,minmax(0,1fr))}.profiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){main{padding:10px}.card{padding:13px}.live-pill{font-size:9px;padding:5px 7px}.result .big{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="head-inner brand">
+ <div class="logo">♫</div><div><h1>SOM PROFISSIONAL</h1><p>Áudio • Igreja • Análise do ambiente</p></div>
+ <div class="live-pill" id="livePill">EM ESPERA</div>
+</div></header>
+<main>
+<section class="card wide">
+ <div class="card-head"><span class="step">01</span><h2>Analisador do ambiente</h2></div>
+ <p class="hint">Use o microfone integrado do celular. Coloque o telefone no local onde o público escuta, com o sistema de som ligado em volume normal. Não precisa conectar o celular à mesa.</p>
+ <div class="actions"><button class="primary" id="start">▶ Começar análise</button><button id="stop" disabled>■ Parar</button></div>
+ <div id="status" role="status">Pronto para analisar. Toque em “Começar análise” e autorize o microfone quando o navegador solicitar. O site precisa estar em HTTPS.</div>
+ <canvas id="graph" width="900" height="300" aria-label="Gráfico de frequência em tempo real"></canvas>
+ <div class="stats">
+  <div class="stat"><small>Nível relativo</small><div class="level"><span id="levelbar"></span></div><strong id="levelText">0%</strong></div>
+  <div class="stat"><small>Pico captado</small><strong id="peak">—</strong></div>
+ </div>
+ <div class="result" id="recommendation" aria-live="polite"><div class="eyebrow">Frequência observada</div><div class="big" id="detectedFreq">Aguardando leitura</div><p id="detectedAdvice">Inicie a análise para identificar picos de energia e a banda do equalizador mais próxima.</p></div>
+</section>
+<section class="card">
+ <div class="card-head"><span class="step">02</span><h2>Perfil de uso</h2></div>
+ <div class="profiles" id="profiles">
+  <button class="active" data-p="speech">🎙️ Pregação</button><button data-p="sing">🎵 Louvor / canto</button><button data-p="music">🎸 Instrumentos</button><button data-p="general">🔊 Som geral</button>
+ </div>
+ <p class="hint">Os perfis são pontos de partida. Ajuste sempre ouvindo o resultado no ambiente.</p>
+</section>
+<section class="card">
+ <div class="card-head"><span class="step">03</span><h2>Orientações de ajuste</h2></div>
+ <div class="list" id="tips"></div>
+</section>
+<section class="card wide">
+ <div class="card-head"><span class="step">04</span><h2>Equalizador de referência • 10 bandas</h2></div>
+ <p class="hint">Ajuste os controles e copie os valores para a sua mesa. O site não altera a mesa remotamente.</p>
+ <div class="bands" id="bands"></div>
+ <div class="actions band-actions"><button id="zero">Zerar</button><button id="save">Salvar ajustes</button><button id="load">Carregar</button></div>
+ <p id="saved" class="hint">Os ajustes são guardados neste navegador quando você tocar em “Salvar ajustes”.</p>
+</section>
+<section class="card wide">
+ <div class="card-head"><span class="step">05</span><h2>Cuidados com microfonia</h2></div>
+ <div class="note">O pico mais forte não é necessariamente microfonia: pode ser uma nota, voz ou instrumento. Se ouvir apito, reduza primeiro o canal/monitor envolvido e faça cortes pequenos, de 1 a 2 dB, testando novamente.</div>
+ <p class="hint">O microfone do celular não é calibrado como equipamento profissional. Use as leituras como referência comparativa, mantendo o telefone na mesma posição e o volume semelhante.</p>
+</section>
+<div class="footer">SOM PROFISSIONAL • Ferramenta de apoio para ajuste de áudio</div>
+</main>
+<script>
+(function(){
+'use strict';
+const frequencies=[31,63,125,250,500,1000,2000,4000,8000,16000];
+const profiles={
+ speech:{values:[-3,-2,-1,0,1,2,2,1,-1,-2],tips:['Se houver ronco ou vibração, experimente reduzir 31–125 Hz.','Se a voz soar abafada, teste um pequeno corte entre 250–500 Hz.','Para clareza, experimente +1 ou +2 dB em 2–4 kHz; recue se ficar agressivo.']},
+ sing:{values:[-2,-1,0,-1,0,1,2,1,0,-1],tips:['Ajuste 2–4 kHz com cuidado para dar presença à voz.','Se os “s” incomodarem, experimente reduzir um pouco em 8 kHz.','Evite exagerar nos graves e deixe espaço para os instrumentos.']},
+ music:{values:[-1,0,1,0,0,0,1,1,0,-1],tips:['Ajuste cada instrumento ouvindo a mixagem completa.','Não reforce os graves sem conferir os limites das caixas.','Faça mudanças pequenas e compare antes/depois.']},
+ general:{values:[-1,0,0,0,0,0,0,0,0,-1],tips:['Comece com o equalizador quase plano.','Prefira pequenos cortes antes de grandes aumentos.','Posição das caixas e acústica do salão influenciam muito.']}
+};
+const bands=document.getElementById('bands');
+frequencies.forEach((f,i)=>{
+ const box=document.createElement('div');box.className='band';
+ const label=f>=1000?(f/1000)+' kHz':f+' Hz';
+ box.innerHTML='<label>'+label+'</label><input type="range" min="-12" max="12" step="1" value="0" aria-label="Ajuste '+label+'"><output>0 dB</output><div class="scale">−12 dB a +12 dB</div>';
+ const slider=box.querySelector('input'),out=box.querySelector('output');
+ slider.addEventListener('input',()=>{out.textContent=(Number(slider.value)>0?'+':'')+slider.value+' dB'});
+ bands.appendChild(box);
+});
+function applyProfile(key){
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('active',b.dataset.p===key));
+ const p=profiles[key];
+ [...bands.children].forEach((box,i)=>{const v=p.values[i];box.querySelector('input').value=v;box.querySelector('output').textContent=(v>0?'+':'')+v+' dB'});
+ document.getElementById('tips').innerHTML=p.tips.map(t=>'<div class="item">'+t+'</div>').join('')+'<div class="item"><b>Perfil selecionado:</b> '+({speech:'Pregação',sing:'Louvor / canto',music:'Instrumentos',general:'Som geral'}[key])+'</div>';
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>applyProfile(b.dataset.p)));
+applyProfile('speech');
+document.getElementById('zero').addEventListener('click',()=>{[...bands.children].forEach(box=>{box.querySelector('input').value=0;box.querySelector('output').textContent='0 dB'})});
+function readValues(){return [...bands.children].map(box=>Number(box.querySelector('input').value))}
+function writeValues(vals){[...bands.children].forEach((box,i)=>{const v=Number(vals[i]||0);box.querySelector('input').value=v;box.querySelector('output').textContent=(v>0?'+':'')+v+' dB'})}
+document.getElementById('save').addEventListener('click',()=>{try{localStorage.setItem('somIgrejaSettings',JSON.stringify(readValues()));document.getElementById('saved').textContent='✓ Ajustes salvos neste aparelho.'}catch(e){document.getElementById('saved').textContent='Não foi possível salvar neste navegador.'}});
+document.getElementById('load').addEventListener('click',()=>{try{const raw=localStorage.getItem('somIgrejaSettings');if(!raw){document.getElementById('saved').textContent='Ainda não há ajustes salvos.';return}writeValues(JSON.parse(raw));document.getElementById('saved').textContent='✓ Ajustes carregados.'}catch(e){document.getElementById('saved').textContent='Não foi possível carregar os ajustes.'}});
+const canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');
+let audioContext=null,analyser=null,mediaStream=null,animationId=null;
+function drawFrame(data,live){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#081524';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#1c3049';ctx.lineWidth=1;
+ for(let j=1;j<6;j++){ctx.beginPath();ctx.moveTo(0,j*h/6);ctx.lineTo(w,j*h/6);ctx.stroke()}
+ ctx.fillStyle='#9fb2ca';ctx.font='15px system-ui';ctx.fillText(live?'ESPECTRO DE FREQUÊNCIA • AO VIVO':'GRÁFICO AGUARDANDO ANÁLISE',18,24);
+ const bars=72,barWidth=w/bars;let peak=0;
+ for(let i=0;i<bars;i++){
+  let value=0;if(data&&live){const index=Math.min(data.length-1,Math.floor(Math.pow(i/(bars-1),2)*(data.length-1)));value=data[index]||0}
+  peak=Math.max(peak,value);const barHeight=live?value/255*(h-55):0;
+  ctx.fillStyle=value>190?'#ff7585':value>125?'#ffd27a':'#42d9e8';
+  if(live)ctx.fillRect(i*barWidth+1,h-barHeight,Math.max(2,barWidth-3),barHeight);
+ }
+ if(!live){ctx.strokeStyle='#42d9e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,h-38);ctx.lineTo(w,h-38);ctx.stroke();ctx.fillStyle='#9fb2ca';ctx.font='13px system-ui';ctx.fillText('31 Hz     125 Hz     500 Hz     2 kHz     8 kHz     16 kHz',18,h-12)}
+ const pct=Math.round(peak/255*100);document.getElementById('levelbar').style.width=pct+'%';document.getElementById('levelText').textContent=pct+'%';document.getElementById('peak').textContent=live?pct+'%':'—';
+}
+let lastRecommendationAt=0;const eqCenters=[31,63,125,250,500,1000,2000,4000,8000,16000];
+function nearestBand(freq){let best=0,dist=Infinity;eqCenters.forEach((f,i)=>{const d=Math.abs(Math.log2(freq/f));if(d<dist){dist=d;best=i}});return best}
+function updateRecommendation(data,now){
+ if(now-lastRecommendationAt<1100)return;lastRecommendationAt=now;
+ const nyquist=audioContext.sampleRate/2,binHz=nyquist/data.length;let candidates=[];
+ for(let i=Math.max(1,Math.ceil(70/binHz));i<Math.min(data.length-1,Math.floor(12000/binHz));i++){const db=data[i];if(db>data[i-1]&&db>=data[i+1])candidates.push({i,db,freq:i*binHz})}
+ candidates.sort((a,b)=>b.db-a.db);const chosen=candidates.find(x=>x.db>-75);
+ const freqEl=document.getElementById('detectedFreq'),advice=document.getElementById('detectedAdvice');
+ if(!chosen){freqEl.textContent='Sinal muito baixo';advice.textContent='Mantenha o telefone no local de audição e use um nível normal de som. Não aumente o volume além do seguro.';return}
+ const band=nearestBand(chosen.freq),bandLabel=eqCenters[band]>=1000?(eqCenters[band]/1000)+' kHz':eqCenters[band]+' Hz';
+ freqEl.textContent=Math.round(chosen.freq)+' Hz';
+ advice.innerHTML='Pico de energia observado. Banda mais próxima do equalizador: <b>'+bandLabel+'</b>. Se essa região estiver excessiva ao ouvir, experimente um corte pequeno de −1 a −2 dB e compare. Não aplique automaticamente.';
+}
+function render(){
+ if(!analyser)return;const data=new Float32Array(analyser.frequencyBinCount);analyser.getFloatFrequencyData(data);
+ const visual=new Uint8Array(data.length);for(let i=0;i<data.length;i++)visual[i]=Math.max(0,Math.min(255,Math.round((data[i]+100)*2.55)));
+ drawFrame(visual,true);updateRecommendation(data,performance.now());animationId=requestAnimationFrame(render);
+}
+drawFrame(null,false);
+const start=document.getElementById('start'),stop=document.getElementById('stop'),status=document.getElementById('status'),pill=document.getElementById('livePill');
+start.addEventListener('click',async()=>{
+ if(!window.isSecureContext){status.textContent='Este site precisa estar aberto em um endereço HTTPS para usar o microfone.';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Este navegador não oferece acesso ao microfone. Atualize o navegador e tente novamente.';return}
+ start.disabled=true;status.textContent='Solicitando permissão para usar o microfone integrado do celular…';
+ try{
+  mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)throw new Error('Seu navegador não oferece processamento de áudio.');
+  audioContext=new AudioCtx();if(audioContext.state==='suspended')await audioContext.resume();
+  analyser=audioContext.createAnalyser();analyser.fftSize=8192;analyser.smoothingTimeConstant=.82;analyser.minDecibels=-100;analyser.maxDecibels=-20;
+  audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+  status.textContent='Análise ativa. Deixe o telefone parado no local onde o público escuta. A leitura mostra picos de energia, não uma medição acústica calibrada.';
+  pill.textContent='ANÁLISE AO VIVO';pill.classList.add('on');stop.disabled=false;render();
+ }catch(err){
+  if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null;analyser=null;start.disabled=false;
+  status.textContent=err&&err.name==='NotAllowedError'?'O navegador bloqueou o microfone. Abra as permissões deste site, permita Microfone e recarregue a página.':err&&err.name==='NotFoundError'?'Não foi encontrado microfone disponível no aparelho.':(err.message||'Não foi possível iniciar a análise.');
+ }
+});
+stop.addEventListener('click',async()=>{
+ if(animationId)cancelAnimationFrame(animationId);animationId=null;analyser=null;
+ if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}
+ if(audioContext){try{await audioContext.close()}catch(e){}audioContext=null}
+ start.disabled=false;stop.disabled=true;pill.textContent='EM ESPERA';pill.classList.remove('on');status.textContent='Análise parada. Toque em “Começar análise” para medir novamente.';
+});
+})();
+</script>
+</body>
+</html>
